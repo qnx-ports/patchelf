@@ -1,6 +1,9 @@
 #! /bin/sh -e
 
-if test "$(uname -m)" != x86_64 || test "$(uname)" != Linux; then
+if ! {
+    { test "$(uname -m)" = x86_64 && test "$(uname)" = Linux; } ||
+    { test "$(uname -p)" = x86_64 && test "$(uname)" = QNX; }
+} ; then
     exit 77
 fi
 

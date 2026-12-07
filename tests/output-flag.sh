@@ -17,7 +17,7 @@ if test -z "$oldRPath"; then oldRPath="/oops"; fi
 # make sure it copies even when there is nothing to do (because rpath is already set)
 ../src/patchelf --force-rpath --set-rpath "$oldRPath:$(pwd)/${SCRATCH}/libsA:$(pwd)/${SCRATCH}/libsB" "${SCRATCH}/main2" --output "${SCRATCH}/main3"
 
-if test "$(uname)" = FreeBSD; then
+if test "$(uname)" = FreeBSD || test "$(uname)" = QNX; then
     LD_LIBRARY_PATH="$(pwd)/${SCRATCH}/libsB"
     export LD_LIBRARY_PATH
 fi
