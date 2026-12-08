@@ -54,11 +54,14 @@ EOF
 # Large symbol tables make the second rewrite extend the small header LOAD
 # created for .interp. Without an RPATH, .dynamic must also become writable.
 for rpath in present absent; do
+    sleep 1
     cp many-syms-no-pie "${SCRATCH}/main"
     if test "${rpath}" = absent; then
         ../src/patchelf --remove-rpath "${SCRATCH}/main"
     fi
+    sleep 1
     ../src/patchelf --set-interpreter "${newInterpreter}" "${SCRATCH}/main"
+    sleep 1
     ../src/patchelf --set-rpath "$(pwd)" "${SCRATCH}/main"
     check_load_pages "${SCRATCH}/main"
     check_dynamic_writable "${SCRATCH}/main"
@@ -67,6 +70,7 @@ for rpath in present absent; do
     # Later growth must reuse the header LOAD without creating overlapping
     # mappings or exhausting the address space through needless LOAD splits.
     for size in 6000 16000; do
+        sleep 1
         ../src/patchelf --set-rpath "$(pwd):$(printf "%0${size}d" 0)" "${SCRATCH}/main"
         check_load_pages "${SCRATCH}/main"
         check_dynamic_writable "${SCRATCH}/main"

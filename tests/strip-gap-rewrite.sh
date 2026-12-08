@@ -14,6 +14,7 @@ STRIP=${STRIP:-strip}
 rm -rf "${SCRATCH}"
 mkdir -p "${SCRATCH}"
 for pageSize in 8192 65536; do
+    sleep 1
     cp main-no-pie-rpath "${SCRATCH}/main"
 
     # The oversized page leaves file padding between the LOADs for strip to remove.
@@ -28,6 +29,7 @@ for pageSize in 8192 65536; do
         test "$((addr1 - off1))" -ne "$((addr2 - off2))"
     }
 
+    sleep 1
     # With a large virtual gap, growth must still reserve enough file space
     # for a replacement that needs more than one additional page. This also
     # passes on master, but guards against ignoring file growth when reusing

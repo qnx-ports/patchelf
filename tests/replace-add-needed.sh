@@ -16,6 +16,7 @@ libcldd=$(ldd ./simple | awk '/ => / { print $3 }' | grep -E "(libc(-[0-9.]*)*.s
 # We have to set the soname on these libraries
 ${PATCHELF} --set-soname libbar.so ./libbar.so
 
+sleep 1
 # Add a libbar.so so we can rewrite it later
 ${PATCHELF} --add-needed libbar.so ./simple
 

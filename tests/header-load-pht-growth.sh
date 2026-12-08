@@ -22,6 +22,7 @@ newInterpreter="$(dirname "${interpreter}")/////////$(basename "${interpreter}")
 
 # The second rewrite moves the notes and splits their PT_NOTE, so the program
 # header table grows past that slack. The header LOAD must grow with it.
+sleep 1
 ../src/patchelf --set-rpath "$(pwd):$(printf '%0200d' 0)" "${SCRATCH}/main"
 
 check_phdr_covered() {
@@ -46,6 +47,7 @@ check_phdr_covered
 
 "${SCRATCH}/main"
 
+sleep 1
 # A third rewrite must also preserve coverage when the header LOAD grows.
 ../src/patchelf --add-rpath "$(printf '%06000d' 0)" "${SCRATCH}/main"
 check_phdr_covered

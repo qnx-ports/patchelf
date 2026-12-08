@@ -134,6 +134,7 @@ while [ "$tested" -lt "$ITERS" ] && [ "$attempt" -lt "$((ITERS * 20))" ]; do
         skipped=$((skipped + 1)); continue
     fi
 
+    sleep 1
     # Self-extracting archives and signatures append data past the ELF.
     # patchelf relocates sections to EOF, so this is a distinct path.
     # The payload need not stay at EOF, but its bytes must survive.
@@ -167,6 +168,7 @@ while [ "$tested" -lt "$ITERS" ] && [ "$attempt" -lt "$((ITERS * 20))" ]; do
             ln -sf libdep.so.0 "$d/$new"
             set -- --replace-needed "$dep" "$new"; dep="$new" ;;
         esac
+        sleep 1
         echo "$*" >> "$log"
         if ! $PATCHELF "$@" "$d/app" 2>>"$log"; then
             broke="patchelf failed: $*"; break

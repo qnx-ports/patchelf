@@ -23,7 +23,9 @@ load_segments_before=$(${READELF} -W -l libbar.so | grep -c LOAD)
 
 for _ in $(seq 1 100)
 do
+    sleep 1
     ${PATCHELF} --set-soname ./libbar.so libbar.so
+    sleep 1
     ${PATCHELF} --set-soname libbar.so libbar.so
     ./simple || exit 1
 done
