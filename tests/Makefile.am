@@ -93,6 +93,11 @@ clean-local:
 AM_CFLAGS = -fpic
 LDFLAGS_local = -Wl,--disable-new-dtags -Wl,-rpath-link=. -L. $(AM_LDFLAGS)
 LDFLAGS_sharedlib = -Wl,--disable-new-dtags -shared -L. $(AM_LDFLAGS)
+if HOST_QNX
+NO_PIE = -Wl,-no-pie
+else
+NO_PIE = -no-pie
+endif
 export NIX_DONT_SET_RPATH=1
 export NIX_LDFLAGS=
 
@@ -118,7 +123,7 @@ main_no_pie_SOURCES = main.c
 main_no_pie_CFLAGS = -fno-pie
 main_no_pie_LDADD = -lfoo $(AM_LDADD)
 main_no_pie_DEPENDENCIES = libfoo.so
-main_no_pie_LDFLAGS = $(LDFLAGS_local) -no-pie
+main_no_pie_LDFLAGS = $(LDFLAGS_local) $(NO_PIE)
 
 # With an rpath already present, --set-rpath moves .dynstr but not .dynamic;
 # see strip-gap-rewrite.sh.
@@ -126,14 +131,14 @@ main_no_pie_rpath_SOURCES = main.c
 main_no_pie_rpath_CFLAGS = -fno-pie
 main_no_pie_rpath_LDADD = -lfoo $(AM_LDADD)
 main_no_pie_rpath_DEPENDENCIES = libfoo.so
-main_no_pie_rpath_LDFLAGS = $(LDFLAGS_local) -no-pie -Wl,-rpath,/nonexistent
+main_no_pie_rpath_LDFLAGS = $(LDFLAGS_local) $(NO_PIE) -Wl,-rpath,/nonexistent
 
 # Non-PIE binary with a max-page-size larger than the runtime page size. On
 # 32-bit targets this makes patchelf relocate .dynamic into the read-only first
 # segment; see large-page-dynamic.sh.
 large_page_SOURCES = simple.c
 large_page_CFLAGS = -fno-pie
-large_page_LDFLAGS = $(LDFLAGS_local) -no-pie -Wl,-z,max-page-size=0x200000
+large_page_LDFLAGS = $(LDFLAGS_local) $(NO_PIE) -Wl,-z,max-page-size=0x200000
 
 # Variant of main that retains named SECTION symbols in .symtab (via
 # --emit-relocs), so the symbol-table rewrite can be checked for corruption.
@@ -223,12 +228,12 @@ many_syms_main_DEPENDENCIES = libmany-syms.so
 many_syms_main_CFLAGS = -pie -fPIE
 many_syms_no_pie_SOURCES = many-syms-main.c
 many_syms_no_pie_CFLAGS = -fno-pie
-many_syms_no_pie_LDFLAGS = $(LDFLAGS_local) -no-pie -Wl,-z,noseparate-code -Wl,--hash-style=both -Wl,-rpath,/nonexistent
+many_syms_no_pie_LDFLAGS = $(LDFLAGS_local) $(NO_PIE) -Wl,-z,noseparate-code -Wl,--hash-style=both -Wl,-rpath,/nonexistent
 many_syms_no_pie_LDADD = -lmany-syms $(AM_LDADD)
 many_syms_no_pie_DEPENDENCIES = libmany-syms.so
 notes_after_interp_SOURCES = notes-after-interp.c notes-after-interp.ld
 notes_after_interp_CFLAGS = -fno-pie
-notes_after_interp_LDFLAGS = $(LDFLAGS_local) -no-pie -Wl,-T,$(srcdir)/notes-after-interp.ld
+notes_after_interp_LDFLAGS = $(LDFLAGS_local) $(NO_PIE) -Wl,-T,$(srcdir)/notes-after-interp.ld
 libmany_syms_so_SOURCES = many-syms.c
 libmany_syms_so_LDFLAGS = $(LDFLAGS_sharedlib)
 

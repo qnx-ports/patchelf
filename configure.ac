@@ -18,6 +18,9 @@ AC_PROG_CXX
 AC_LANG([C++])
 AM_PROG_AS
 
+AC_CANONICAL_HOST
+AM_CONDITIONAL([HOST_QNX], [case "$host_os" in nto*|qnx*) true;; *) false;; esac])
+
 DEFAULT_PAGESIZE=auto
 AC_ARG_WITH([page-size],
    AS_HELP_STRING([--with-page-size=SIZE], [Specify default pagesize (default auto)]),
